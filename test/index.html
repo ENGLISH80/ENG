@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ольга (La Luna) — Репетитор по английскому языку для детей</title>
+
+    <!-- Подключение шрифтов -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Подключение иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= CSS ПЕРЕМЕННЫЕ И БАЗА ================= */
+        :root {
+            --primary: #6C63FF; /* Приятный фиолетово-синий */
+            --primary-hover: #574BFF;
+            --secondary: #FFB347; /* Теплый оранжевый для акцентов */
+            --bg-color: #FDFBF7; /* Мягкий кремовый фон */
+            --text-dark: #2D3142;
+            --text-light: #6C757D;
+            --white: #FFFFFF;
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(255, 179, 71, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 179, 71, 0.6);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+
+        /* Анимация при скролле */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            padding: 20px 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--secondary); }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            font-weight: 600;
+        }
+
+        nav a:hover { color: var(--primary); transition: var(--transition); }
+
+        /* ================= HERO СЕКЦИЯ ================= */
+        .hero {
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-text h1 span { color: var(--primary); }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+            transform: rotate(-2deg);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover { transform: rotate(0); }
+
+        /* ================= О ПРЕПОДАВАТЕЛЕ ================= */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 15px 30px rgba(108, 99, 255, 0.2);
+    /* Добавляем обрезку, чтобы квадратное/прямоугольное фото стало круглым */
+    overflow: hidden;
+    /* Фон на случай, если фото долго грузится */
+    background: var(--primary);
+}
+
+        .about-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заполнит круг без искажения пропорций */
+    display: block;
+}
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .slogan {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-top: 20px;
+            padding-left: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        /* ================= ПРЕИМУЩЕСТВА ================= */
+        .benefits { padding: 80px 0; }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .benefit-card i { font-size: 3rem; color: var(--secondary); margin-bottom: 20px; }
+        .benefit-card h3 { margin-bottom: 15px; font-size: 1.3rem; }
+        .benefit-card p { color: var(--text-light); }
+
+        /* ================= ТАРИФЫ ================= */
+        .pricing {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .pricing-card {
+            max-width: 450px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.1);
+        }
+
+        .pricing-card h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .price { font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 30px; }
+        .price span { font-size: 1.2rem; color: var(--text-light); font-weight: 400; }
+
+        .pricing-features { text-align: left; margin-bottom: 40px; }
+        .pricing-features li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+        .pricing-features i { color: #28a745; }
+
+        /* ================= ОТЗЫВЫ ================= */
+        .reviews { padding: 80px 0; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: "\201C";
+            font-size: 4rem;
+            color: rgba(108, 99, 255, 0.1);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .review-text { font-style: italic; color: var(--text-light); margin-bottom: 20px; position: relative; z-index: 1; }
+        .review-author { font-weight: 600; color: var(--primary); }
+
+        /* ================= КОНТАКТЫ И CTA ================= */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--white); }
+        .contact p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: var(--white);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .social-btn.tg:hover { background: #0088cc; color: white; }
+        .social-btn.wa:hover { background: #25D366; color: white; }
+
+        /* ================= FOOTER ================= */
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ================= АДАПТИВНОСТЬ (Mobile First) ================= */
+        @media (max-width: 992px) {
+            .hero-content, .about-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .slogan { border-left: none; padding-left: 0; }
+            .benefits-grid, .reviews-grid { grid-template-columns: 1fr; }
+            nav ul { display: none; /* Простая логика для мобилок без сложного бургера */ }
+            .about-avatar { width: 50%; margin: 0 auto; }
+        }
+        @media (max-width: 576px) {
+            .social-links { flex-direction: column; }
+            .hero-text h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-moon"></i> La Luna
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#benefits">Подход</a></li>
+                    <li><a href="#pricing">Стоимость</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Секция -->
+    <section class="hero container" id="home">
+        <div class="hero-content hidden">
+            <div class="hero-text">
+                <h1>Английский язык, который <span>ребенок полюбит</span></h1>
+                <p>Увлекательные индивидуальные уроки без скучной зубрежки. Игровой формат, который снимает языковой барьер и приносит реальные результаты.</p>
+                <a href="#contact" class="btn btn-primary">Записаться на пробный урок</a>
+            </div>
+            <div class="hero-image">
+                <!-- Плейсхолдер для фото (замените src на реальную фотографию) -->
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Счастливый ребенок учит английский">
+            </div>
+        </div>
+    </section>
+
+    <!-- О преподавателе -->
+    <section class="about" id="about">
+        <div class="container about-content hidden">
+            <div class="about-avatar">
+                <img src="1.jpg" alt="Ольга">
+            </div>
+            <div class="about-text">
+                <h2>Привет! Меня зовут Ольга</h2>
+                <p>Я создаю комфортную и дружелюбную среду, в которой дети не боятся делать ошибки. Моя главная задача — не просто научить грамматике, а показать, что изучение языка может быть увлекательным приключением.</p>
+                <p>На моих занятиях мы много общаемся, играем и изучаем мир через английский язык.</p>
+                <div class="slogan">«Учим любить языки»</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="benefits container" id="benefits">
+        <h2 class="section-title hidden">Почему дети любят мои уроки?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card hidden">
+                <i class="fa-solid fa-gamepad"></i>
+                <h3>Игровой формат</h3>
+                <p>Никаких сухих лекций. Мы используем интерактивные игры, квизы и карточки, чтобы материал усваивался легко и естественно.</p>
+            </div>
+            <div class="benefit-card hidden">
+                <i class="fa-regular fa-face-smile-beam"></i>
+                <h3>Без страха ошибки</h3>
+                <p>Создаю бережную атмосферу. Ребенок начинает говорить с первых уроков, не боясь, что его осудят за неправильное произношение.</p>
+            </div>
+            <div class="benefit-card hidden">
+                <i class="fa-solid fa-child-reaching"></i>
+                <h3>Индивидуальный темп</h3>
+                <p>Программа адаптируется под интересы и скорость восприятия именно вашего ребенка. Учимся с радостью, а не ради оценок.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section class="pricing" id="pricing">
+        <div class="container hidden">
+            <h2 class="section-title">Стоимость занятий</h2>
+            <div class="pricing-card">
+                <h3>Индивидуальный урок</h3>
+                <div class="price">от 800 ₽ <span>/ час</span></div>
+                <ul class="pricing-features">
+                    <li><i class="fa-solid fa-check"></i> Персональная программа обучения</li>
+                    <li><i class="fa-solid fa-check"></i> Интерактивные материалы включены</li>
+                    <li><i class="fa-solid fa-check"></i> Регулярная обратная связь родителям</li>
+                    <li><i class="fa-solid fa-check"></i> Удобное расписание</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="width: 100%;">Хочу начать</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews container" id="reviews">
+        <h2 class="section-title hidden">Что говорят родители</h2>
+        <div class="reviews-grid">
+            <div class="review-card hidden">
+                <p class="review-text">Ольга — замечательный педагог! Сын (8 лет) раньше ненавидел английский, а теперь сам садится делать задания. Уроки проходят очень весело, прогресс налицо.</p>
+                <p class="review-author">— Анна, мама Максима</p>
+            </div>
+            <div class="review-card hidden">
+                <p class="review-text">Долго искали репетитора, который найдет подход к нашей стеснительной дочке. С Ольгой она заговорила на первом же уроке. Очень благодарны за терпение и профессионализм!</p>
+                <p class="review-author">— Екатерина, мама Софии</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты / CTA -->
+    <section class="contact" id="contact">
+        <div class="container hidden">
+            <h2>Готовы начать увлекательное путешествие в мир английского?</h2>
+            <p>Напишите мне в любой удобный мессенджер, и мы подберем время для первого занятия.</p>
+
+            <div class="social-links">
+                <a href="#" class="social-btn tg">
+                    <i class="fa-brands fa-telegram"></i> Написать в Telegram
+                </a>
+                <a href="#" class="social-btn wa">
+                    <i class="fa-brands fa-whatsapp"></i> Написать в WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ольга (La Luna). Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация появления элементов при скролле (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hidden').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
